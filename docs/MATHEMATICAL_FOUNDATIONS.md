@@ -30,7 +30,13 @@ For forecast probability `p` and binary outcome `o ∈ {0,1}`:
 Brier = (p - o)²
 ```
 
-Across resolved decisions, FutureOS uses the mean Brier score. Lower is better: `0` is perfect and `1` is maximally wrong for a binary event. The interface maps this to a legible calibration indicator while retaining the underlying score.
+Across resolved decisions, FutureOS uses the mean Brier score. Lower is better: `0` is perfect and `1` is maximally wrong for a binary event.
+
+The primary score uses the original forecast committed when the decision was created (stored as the baseline row of the belief history), not the latest updated probability. A forecast moved to 99% just before resolution therefore does not change the primary score. The latest-forecast Brier score is shown separately and labelled as such.
+
+The interface also shows `(1 − Brier) × 100` as an accuracy score. This is a rescaled Brier score, not a calibration measure: calibration asks whether forecasts at a given confidence resolve true at that rate, which needs many resolved forecasts per confidence band. The memory view shows a bucketed forecast-versus-outcome chart for that purpose, also built from original forecasts.
+
+The `/api/insights` response field `calibrationScore` is kept as a deprecated alias of `accuracyScore` for existing clients.
 
 The open calibration instrument uses a set of stable factual questions so confidence can be compared with correctness. A short instrument is educational, not a clinical or psychometric diagnosis.
 

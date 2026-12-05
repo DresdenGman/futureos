@@ -15,6 +15,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
+import { preCommittedProbability } from '@/lib/decision-math';
 import type { Decision, DecisionInsights } from '@/lib/types';
 
 export function MemoryClient() {
@@ -83,9 +84,9 @@ export function MemoryClient() {
           Know how you decide—not just what happened.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-          FutureOS measures calibration, update behavior and process quality
-          across resolved decisions. The signal becomes meaningful as your
-          history grows.
+          FutureOS scores your original forecasts against resolved outcomes and
+          tracks how often you record updates. The signal becomes meaningful as
+          your history grows.
         </p>
       </header>
 
@@ -96,15 +97,15 @@ export function MemoryClient() {
           <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <MemoryMetric
               icon={Gauge}
-              label="Calibration"
+              label="Accuracy score"
               value={
-                insights.calibrationScore === null
+                insights.accuracyScore === null
                   ? '—'
-                  : `${insights.calibrationScore}/100`
+                  : `${insights.accuracyScore}/100`
               }
               note={
                 insights.resolved
-                  ? 'Higher means confidence better matched outcomes'
+                  ? '(1 − Brier) × 100 on original forecasts · higher is better'
                   : 'Resolve decisions to calculate'
               }
             />
@@ -116,7 +117,11 @@ export function MemoryClient() {
                   ? '—'
                   : insights.brierScore.toFixed(3)
               }
-              note="Lower is better · 0 is perfect"
+              note={
+                insights.latestForecastBrierScore === null
+                  ? 'Original forecasts · lower is better · 0 is perfect'
+                  : `Original forecasts · lower is better · latest-forecast Brier ${insights.latestForecastBrierScore.toFixed(3)}`
+              }
             />
             <MemoryMetric
               icon={RefreshCcw}
@@ -148,11 +153,13 @@ export function MemoryClient() {
               <div className="mt-8 grid grid-cols-5 gap-2">
                 {[10, 30, 50, 70, 90].map((bucket) => {
                   const count = resolved.filter(
-                    (item) => Math.abs(item.probability - bucket) <= 10,
+                    (item) =>
+                      Math.abs(preCommittedProbability(item) - bucket) <= 10,
                   ).length;
                   const hit = resolved.filter(
                     (item) =>
-                      Math.abs(item.probability - bucket) <= 10 && item.outcome,
+                      Math.abs(preCommittedProbability(item) - bucket) <= 10 &&
+                      item.outcome,
                   ).length;
                   const actual = count ? Math.round((hit / count) * 100) : 0;
                   return (
@@ -175,9 +182,9 @@ export function MemoryClient() {
                 })}
               </div>
               <p className="mt-6 text-xs leading-5 text-white/45">
-                Each bar compares forecast confidence with observed frequency.
-                Well-calibrated 70% predictions should resolve “yes” roughly
-                seven times out of ten.
+                Each bar compares original forecast confidence with observed
+                frequency. Well-calibrated 70% predictions should resolve “yes”
+                roughly seven times out of ten.
               </p>
             </div>
             <div className="space-y-4">

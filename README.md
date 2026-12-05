@@ -17,13 +17,13 @@ Most software stores what happened. FutureOS preserves the decision contract tha
 
 ## Why it is different
 
-FutureOS treats a decision as a versioned object rather than a note or chat transcript. Each record can retain a forecast, assumptions, evidence updates, an outcome, and a calibration signal. The goal is not to pretend uncertainty disappears; it is to make uncertainty inspectable and learning cumulative.
+FutureOS treats a decision as a versioned object rather than a note or chat transcript. Each record can retain a forecast, assumptions, evidence updates, an outcome, and a Brier-based accuracy signal. The goal is not to pretend uncertainty disappears; it is to make uncertainty inspectable and learning cumulative.
 
 ## Applied mathematics
 
 - **Expected utility:** `EU(a) = Σ p(s) · u(a,s)`
-- **Bayesian revision:** `P(H|E) ∝ P(E|H)P(H)`
-- **Brier scoring:** `BS = mean((p − o)²)`
+- **Bayesian revision (framing only):** `P(H|E) ∝ P(E|H)P(H)` — the product records the probability updates you enter and the evidence you cite; it does not compute a posterior from likelihoods
+- **Brier scoring:** `BS = mean((p − o)²)`, scored on the original forecast committed when the decision was created, so later updates cannot improve it
 - **Option value:** reversibility and preserved future choices are treated as decision assets
 
 The product presents its score weights as transparent heuristics, not universal scientific estimators. The [research protocol](https://futureos.space/research) states the hypotheses, measures, failure conditions, and current limitations. See [Mathematical foundations](docs/MATHEMATICAL_FOUNDATIONS.md) for implementation details.

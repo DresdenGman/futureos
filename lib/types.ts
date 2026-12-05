@@ -19,6 +19,8 @@ export type Decision = {
   expectedValue: number;
   reversibility: number;
   probability: number;
+  /** Probability committed when the decision was created (baseline row). */
+  originalProbability?: number;
   reversalTrigger: string;
   status: DecisionStatus;
   outcome: boolean | null;
@@ -34,7 +36,13 @@ export type DecisionInsights = {
   open: number;
   resolved: number;
   averageConfidence: number;
+  /** Mean Brier score of the original, pre-committed forecasts. */
   brierScore: number | null;
+  /** Mean Brier score of the latest forecasts, after any updates. */
+  latestForecastBrierScore: number | null;
+  /** (1 − Brier) × 100 on the original forecasts. */
+  accuracyScore: number | null;
+  /** @deprecated Same value as `accuracyScore`; it is not a calibration measure. */
   calibrationScore: number | null;
   updateRate: number;
   strongestHabit: string;
