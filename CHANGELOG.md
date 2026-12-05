@@ -2,6 +2,13 @@
 
 Notable product changes are recorded here. Dates use ISO 8601.
 
+## Unreleased
+
+- Decision-memory Brier score now uses the original forecast committed with each decision (its baseline belief row), so later updates, including a last-minute move to 99%, cannot improve it. The latest-forecast Brier score is shown separately.
+- Renamed the `(1 − Brier) × 100` indicator from "Calibration" to "Accuracy score". `/api/insights` adds `accuracyScore` and `latestForecastBrierScore`; `calibrationScore` remains as a deprecated alias of `accuracyScore`.
+- Added unit tests for decision scoring (`npm test`).
+- README: Bayesian revision is described as framing; the product records user-entered updates and does not compute a posterior.
+
 ## 1.0.0 — 2026-08-30
 
 - Released the complete Frame → Forecast → Update → Resolve decision loop.
