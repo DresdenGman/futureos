@@ -10,7 +10,9 @@
     "build": "vinext build",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",
+    "test": "node --experimental-strip-types --test scripts/data-deletion.test.mjs scripts/decision-math.test.mjs",
     "test:data-deletion": "node --experimental-strip-types --test scripts/data-deletion.test.mjs",
+    "test:decision-math": "node --experimental-strip-types --test scripts/decision-math.test.mjs",
     "format": "oxfmt",
     "benchmark:decision-quality": "node scripts/score-decision-quality-benchmark.mjs",
     "db:generate": "drizzle-kit generate"

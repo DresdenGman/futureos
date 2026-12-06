@@ -8,6 +8,7 @@ import {
   type DecisionRow,
 } from '@/lib/db';
 import type { BeliefUpdate } from '@/lib/types';
+import { originalProbabilityFromHistory } from '@/lib/decision-math';
 import { resolveDecisionSchema } from '@/lib/validation';
 import {
   deleteDecisionRequestSchema,
@@ -60,7 +61,18 @@ export async function GET(_request: Request, context: RouteContext) {
     baseline: update.evidence === '__BASELINE__',
   }));
 
-  return NextResponse.json({ decision: { ...mapDecision(row), updates } });
+  const originalProbability =
+    originalProbabilityFromHistory(
+      updateRows.results.map((update) => ({
+        probability: update.probability,
+        evidence: update.evidence,
+        createdAt: update.created_at,
+      })),
+    ) ?? row.probability;
+
+  return NextResponse.json({
+    decision: { ...mapDecision(row), originalProbability, updates },
+  });
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
