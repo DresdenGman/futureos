@@ -15,8 +15,8 @@ keywords:
   - probabilistic forecasting
   - calibration
   - Brier score
-  - Bayesian updating
-  - expected utility
+  - belief updates
+  - decision journaling
 abstract: >-
   FutureOS preserves what a person believed before an outcome was known,
   records evidence-linked probability updates, and resolves forecasts so

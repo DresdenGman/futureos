@@ -22,7 +22,7 @@ Passing this benchmark shows that an implementation reproduces the declared calc
 
 ## Run
 
-From `sites-app`:
+From the repository root:
 
 ```bash
 npm run benchmark:decision-quality

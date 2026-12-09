@@ -8,6 +8,9 @@ Notable product changes are recorded here. Dates use ISO 8601.
 - Renamed the `(1 − Brier) × 100` indicator from "Calibration" to "Accuracy score". `/api/insights` adds `accuracyScore` and `latestForecastBrierScore`; `calibrationScore` remains as a deprecated alias of `accuracyScore`.
 - Added unit tests for decision scoring (`npm test`).
 - README: Bayesian revision is described as framing; the product records user-entered updates and does not compute a posterior.
+- Homepage, guided demo and challenge copy: fixed numbers are labelled as example data, and the copy no longer claims calibration from one score, computed posteriors or option value, a process-vs-luck score, monitoring, or formula-driven recommendations. The demo's Learn scene shows the Brier and accuracy scores for its own 61% forecast.
+- Calibration Test labels results by the gap between confidence and accuracy instead of a Brier cutoff, and notes that ten questions are too few to measure calibration.
+- Memory, workspace and research copy describe the Brier rule as scoring forecasts and the memory insights as fixed rules. The benchmark's 24/24 result is described as a self-check of the scorer, not a test of the app.
 
 ## 1.0.0 — 2026-08-30
 
