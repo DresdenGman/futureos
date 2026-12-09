@@ -94,18 +94,16 @@ export function CalibrationTest() {
       }, 0) / answers.length;
     const gap = Math.round(averageConfidence - accuracy);
     const label =
-      brier <= 0.08
-        ? 'Well calibrated'
-        : brier <= 0.16
-          ? 'Promising calibration'
-          : gap > 8
-            ? 'Overconfidence detected'
-            : 'Calibration needs more evidence';
+      gap > 8
+        ? 'More confident than accurate'
+        : gap < -8
+          ? 'Less confident than accurate'
+          : 'Confidence close to accuracy';
 
     return (
       <section className="grid overflow-hidden border border-ink/20 bg-[#fbfaf6] lg:grid-cols-[1.1fr_0.9fr]">
         <div className="field-grid p-7 sm:p-12 lg:p-16">
-          <p className="measure-label">Calibration result</p>
+          <p className="measure-label">Result · 10 questions</p>
           <h2 className="mt-8 text-5xl font-medium leading-[0.92] tracking-[-0.055em] text-ink sm:text-7xl">
             {label}
           </h2>
@@ -121,6 +119,7 @@ export function CalibrationTest() {
             Your confidence was {Math.abs(gap)} points{' '}
             {gap > 0 ? 'above' : 'below'} your accuracy. A Brier score of 0 is
             perfect; answering every question at 50% confidence produces 0.25.
+            Ten questions are too few to measure calibration reliably.
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
             <Link

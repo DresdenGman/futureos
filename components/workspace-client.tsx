@@ -238,9 +238,9 @@ export function WorkspaceClient({ displayName }: { displayName: string }) {
               Probability is a commitment, not decoration.
             </p>
             <p className="mt-2 text-xs leading-5 text-orange-800/65">
-              Every resolved forecast becomes one calibration observation. Over
-              time, Brier scoring shows whether 70% really means seven times out
-              of ten.
+              Every resolved forecast is scored with the Brier rule. With many
+              resolved forecasts, the memory chart shows whether your 70%
+              forecasts come true about seven times in ten.
             </p>
             <Link
               href="/memory"

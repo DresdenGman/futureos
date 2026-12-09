@@ -35,7 +35,8 @@ export default function CalibrationPage() {
         <p className="max-w-2xl text-sm leading-7 text-ink/60 lg:justify-self-end">
           Accuracy asks whether you were right. Calibration asks whether your
           confidence deserved to be that high. Answer ten stable questions,
-          attach a confidence and receive a Brier score.
+          attach a confidence and receive a Brier score. Ten questions give a
+          rough signal, not a calibration measurement.
         </p>
       </div>
       <CalibrationTest />

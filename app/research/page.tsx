@@ -113,7 +113,7 @@ export default function ResearchPage() {
           <ResearchProof
             icon={<Sigma className="h-5 w-5" />}
             title="Proper scoring"
-            copy="Calibration uses the Brier rule."
+            copy="Forecasts are scored with the Brier rule."
           />
           <ResearchProof
             icon={<GitBranch className="h-5 w-5" />}
@@ -237,9 +237,10 @@ export default function ResearchPage() {
               <BenchmarkFact value="CC BY" label="Open dataset" />
             </div>
             <p className="mt-7 max-w-2xl text-xs leading-6 text-ink/45">
-              Claim boundary: passing the benchmark demonstrates calculation
-              and implementation correctness on these cases. It does not show
-              that FutureOS improves human judgment.
+              Claim boundary: the benchmark checks hand-computed answers to
+              these formulas. The FutureOS app does not compute expected
+              utility, Bayesian posteriors or option value, so passing it says
+              nothing about the app or about human judgment.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
               <a

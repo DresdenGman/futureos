@@ -142,7 +142,7 @@ export function MemoryClient() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#d4ff4f]">
-                    Calibration model
+                    Forecasts vs. outcomes
                   </p>
                   <h2 className="mt-2 text-xl font-black">
                     Does your confidence match reality?
@@ -192,14 +192,14 @@ export function MemoryClient() {
                 icon={Sparkles}
                 label="Strongest habit"
                 title={insights.strongestHabit}
-                copy="FutureOS inferred this from the structure and resolution behavior in your current decision history."
+                copy="A fixed rule: based on whether you have resolved 3 or more decisions."
                 tone="green"
               />
               <InsightCard
                 icon={Target}
                 label="Growth edge"
                 title={insights.growthEdge}
-                copy="This is the highest-leverage behavior to improve before adding more prediction complexity."
+                copy="A fixed rule: based on whether you have recorded at least as many belief updates as decisions."
                 tone="orange"
               />
               <div className="rounded-[12px] border border-amber-200 bg-amber-50 p-5">
@@ -349,7 +349,8 @@ function EmptyMemory() {
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
         Create a decision, update it when evidence arrives and resolve the
-        result. FutureOS will turn that trail into calibration insight.
+        result. FutureOS will score your original forecasts against the
+        outcomes.
       </p>
       <Link
         href="/decisions/new"
