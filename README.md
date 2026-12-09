@@ -13,7 +13,7 @@ Most software stores what happened. FutureOS preserves the decision contract tha
 1. **Frame** — turn an ambiguous choice into a question reality can answer.
 2. **Forecast** — expose probability, value, downside, and reversibility before acting.
 3. **Update** — let new evidence change the belief without erasing its history.
-4. **Resolve** — separate process quality from luck and keep the lesson reusable.
+4. **Resolve** — record the outcome, score the original forecast, and write down what was process and what was luck.
 
 ## Why it is different
 

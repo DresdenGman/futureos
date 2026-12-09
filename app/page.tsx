@@ -24,19 +24,19 @@ const loop = [
     number: '02',
     title: 'Forecast',
     copy: 'Expose probability, value, downside and reversibility before acting.',
-    signal: '68% · $240k · 82/100',
+    signal: 'e.g. 68% · $240k · 82/100',
   },
   {
     number: '03',
     title: 'Update',
     copy: 'Let new evidence change the belief without erasing its history.',
-    signal: 'Evidence → +7 pts',
+    signal: 'e.g. evidence → +7 pts',
   },
   {
     number: '04',
     title: 'Resolve',
-    copy: 'Separate process quality from luck and keep the lesson reusable.',
-    signal: 'Brier 0.08 · calibrated',
+    copy: 'Record the outcome and write down what was process and what was luck.',
+    signal: 'Outcome · Brier on original forecast',
   },
 ];
 
@@ -126,12 +126,12 @@ export default async function HomePage() {
           <Proof
             number="02"
             label="Bayesian revision"
-            value="Beliefs that move with evidence"
+            value="Belief changes recorded with their evidence"
           />
           <Proof
             number="03"
-            label="Calibration"
-            value="Confidence tested against reality"
+            label="Brier scoring"
+            value="Original forecasts scored against outcomes"
           />
           <Proof
             number="04"
@@ -197,9 +197,10 @@ export default async function HomePage() {
               </span>
             </h2>
             <p className="mt-7 max-w-lg text-sm leading-7 text-ink/65">
-              The mathematics is not decoration. It changes what the system
-              recommends, which evidence matters, and how accurately you learn
-              from experience.
+              The formulas are a frame, not a prediction engine. FutureOS
+              records your probability, value and reversibility inputs, shows a
+              transparent heuristic score, and scores your original forecast
+              with the Brier rule once the outcome is known.
             </p>
             <Link
               href="/memory"
@@ -217,17 +218,17 @@ export default async function HomePage() {
             <Equation
               symbol="P(H|E)"
               equation="P(E|H)P(H) / P(E)"
-              copy="Bayesian revision turns evidence into accountable belief change."
+              copy="Bayes' rule is the framing. FutureOS records each probability change you make and the evidence you cite; it does not compute a posterior."
             />
             <Equation
               symbol="BS"
               equation="(p − o)²"
-              copy="Brier scoring reveals whether confidence matches reality."
+              copy="Brier scoring rates each original forecast once the outcome is known."
             />
             <Equation
               symbol="OV"
-              equation="V(wait) − V(commit)"
-              copy="Option value rewards paths that preserve future choices."
+              equation="reversibility 0–100"
+              copy="You rate how reversible an action is; it feeds a heuristic score. Option value is not computed."
             />
           </div>
         </div>
@@ -246,7 +247,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-7 max-w-md text-sm leading-7 text-ink/60">
               Two short, no-account instruments make decision structure and
-              probability calibration visible before the outcome arrives.
+              probability judgment visible before the outcome arrives.
             </p>
             <Link
               href="/tools"
@@ -308,7 +309,7 @@ export default async function HomePage() {
           <div className="flex min-h-80 flex-col justify-between bg-ink p-7 text-bone sm:p-12">
             <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-white/42">
               <span>FutureOS / Decision field</span>
-              <span>Live</span>
+              <span>Example</span>
             </div>
             <div>
               <p className="font-editorial text-8xl italic leading-none text-signal">
@@ -353,9 +354,9 @@ function DecisionInstrument() {
   return (
     <div className="instrument-shell relative w-full overflow-hidden bg-ink text-bone">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45">
-        <span>Decision record / FOS-0042</span>
+        <span>Decision record / example</span>
         <span className="flex items-center gap-2 text-signal">
-          <span className="signal-dot" /> Live belief
+          <span className="signal-dot" /> Example record
         </span>
       </div>
 
@@ -379,7 +380,7 @@ function DecisionInstrument() {
           <div className="grid grid-cols-3 border-b border-white/10">
             <InstrumentMetric label="Prior" value="61%" />
             <InstrumentMetric label="Current" value="68%" accent />
-            <InstrumentMetric label="Threshold" value="65%" />
+            <InstrumentMetric label="Change" value="+7 pts" />
           </div>
           <ProbabilityField />
         </div>
@@ -394,11 +395,11 @@ function DecisionInstrument() {
           <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-signal">
-              Recommendation changed
+              Belief updated
             </p>
             <p className="mt-1.5 text-xs leading-5 text-white/58">
-              Trial-to-team invite depth reached a six-week high. The launch now
-              clears its action threshold.
+              Example: new evidence (invite depth at a six-week high) moved the
+              forecast from 61% to 68%. The original 61% stays in the history.
             </p>
           </div>
         </div>

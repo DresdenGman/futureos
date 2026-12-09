@@ -47,8 +47,8 @@ const chapters = [
     nav: 'Let reality intervene',
     title: 'New evidence changes the decision—not the history.',
     description:
-      'A material signal arrives. FutureOS shows exactly which belief moved, why it moved, and which action now crosses the decision threshold.',
-    note: 'Click “Reveal live signal.” The probability moves from 61% to 68%, while the original estimate remains permanently visible in the belief history.',
+      'A material signal arrives. FutureOS records which belief moved and the evidence you cite for it, without erasing the original estimate.',
+    note: 'Click “Reveal new evidence.” The probability moves from 61% to 68%, while the original estimate remains permanently visible in the belief history.',
   },
   {
     kicker: '04 · Commit',
@@ -56,15 +56,15 @@ const chapters = [
     title: 'Every action gets an escape hatch.',
     description:
       'The team commits to a reversible experiment and pre-registers the evidence that will force a rollback—before emotion and sunk cost take over.',
-    note: 'This is the decisive product difference: FutureOS does not just predict. It connects beliefs to action, monitoring, and a pre-committed response.',
+    note: 'FutureOS ties each belief to an action and a written reversal trigger. You check the trigger yourself; FutureOS does not monitor data or send alerts.',
   },
   {
     kicker: '05 · Learn',
     nav: 'Build decision memory',
     title: 'The outcome becomes organizational memory.',
     description:
-      'FutureOS separates process quality from luck, then learns where the team is calibrated, where it is biased, and how the next decision should improve.',
-    note: 'Close with the flywheel: every resolved decision makes the organization better at deciding—not merely better at documenting what happened.',
+      'You record the outcome and the lesson. FutureOS scores the original forecast with the Brier rule and keeps the record for the next decision.',
+    note: 'Close with the record: each resolved decision adds one scored forecast and one written lesson. Calibration needs many resolved forecasts.',
   },
 ];
 
@@ -139,7 +139,7 @@ export default function GuidedDemoPage() {
             <div className="flex items-center gap-2">
               <span className="pulse-soft h-2 w-2 rounded-full bg-emerald-500" />
               <p className="text-[10px] font-black uppercase tracking-[0.19em] text-emerald-800">
-                Live product story
+                Guided walkthrough · example data
               </p>
             </div>
             <p className="mt-0.5 text-xs text-slate-400">
@@ -251,7 +251,7 @@ export default function GuidedDemoPage() {
                     )}
                   >
                     {chapter === 2 && !signalRevealed
-                      ? 'Reveal live signal'
+                      ? 'Reveal new evidence'
                       : chapter === chapters.length - 1
                         ? 'Replay story'
                         : 'Continue'}
@@ -359,7 +359,7 @@ function SceneShell({
           {label}
         </div>
         <span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-black text-slate-400">
-          LIVE
+          EXAMPLE
         </span>
       </div>
       {children}
@@ -549,7 +549,7 @@ function UpdateScene({ revealed }: { revealed: boolean }) {
           </p>
           {revealed && (
             <div className="mt-4 border-t border-emerald-200 pt-3 text-[10px] font-bold text-emerald-700">
-              Threshold crossed · action recommended
+              Example: now above the team’s 65% threshold
             </div>
           )}
         </div>
@@ -644,10 +644,16 @@ function LearnScene() {
           </div>
         </div>
         <div className="space-y-3">
-          <LearningRow label="Forecast calibration" value="Strong" score={88} />
-          <LearningRow label="Evidence quality" value="High" score={91} />
-          <LearningRow label="Execution discipline" value="Strong" score={86} />
-          <LearningRow label="Luck contribution" value="Low" score={18} muted />
+          <LearningRow
+            label="Brier score · original 61% forecast"
+            value="0.152"
+            score={85}
+          />
+          <LearningRow
+            label="Accuracy score · (1 − Brier) × 100"
+            value="85/100"
+            score={85}
+          />
         </div>
       </div>
       <div className="mt-5 rounded-2xl bg-orange-100 p-4 text-orange-950">
@@ -655,15 +661,14 @@ function LearnScene() {
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-orange-700" />
           <div>
             <p className="text-[9px] font-black uppercase tracking-[0.15em] text-orange-600">
-              What FutureOS learned
+              Lesson you recorded
             </p>
             <p className="mt-1.5 text-sm font-bold">
-              Invite depth is a leading indicator for team conversion in this
-              workspace.
+              Invite depth looked like a leading indicator for team conversion.
             </p>
             <p className="mt-1 text-[10px] text-orange-900/50">
-              Future pricing decisions now inherit this signal with higher
-              evidence weight.
+              Saved with the resolved decision so you can find it next time. One
+              decision is not evidence of calibration.
             </p>
           </div>
         </div>

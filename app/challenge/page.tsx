@@ -124,7 +124,7 @@ export default function ChallengePage() {
           <Proof icon={<Gauge />} label="Start" value="Score the structure" />
           <Proof icon={<GitBranch />} label="Update" value="Preserve every belief" />
           <Proof icon={<CalendarClock />} label="Return" value="Review after 7 days" />
-          <Proof icon={<CheckCircle2 />} label="Resolve" value="Separate process from luck" />
+          <Proof icon={<CheckCircle2 />} label="Resolve" value="Record outcome and lesson" />
         </div>
       </section>
 
